@@ -36,6 +36,8 @@ This roadmap is a sequence of learning and delivery stages, not a promise of a p
 - Users can complete a prototype discovery and request flow.
 - Users understand that silence is optional and boundaries must be respected.
 - Map markers cannot be mistaken for exact live people locations.
+- The map-first UX specification is reviewed, including empty states and manual location fallback.
+- Prototype venue data is clearly labelled as sample data and is not presented as real availability.
 
 ### M3 — Functional alpha
 - Authentication, profiles, preferences, and availability work.
