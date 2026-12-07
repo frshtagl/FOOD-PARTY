@@ -36,6 +36,10 @@ The first MVP is limited to adult users and public meeting locations. Private-ho
 
 **Current stage: product foundation.** The repository is being developed incrementally. The first milestone documents the product, MVP, safety principles, roadmap, and provisional technical architecture. A documented feature is not considered implemented until working code and relevant tests exist.
 
+## Mobile prototype
+
+The first Expo / React Native prototype is in [apps/mobile](apps/mobile/README.md). It currently uses clearly labelled demo venues and simulated matching; it is not connected to real users or a backend.
+
 ## Documentation
 
 - [Product brief](docs/PRODUCT_BRIEF.md)
