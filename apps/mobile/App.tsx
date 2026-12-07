@@ -215,6 +215,7 @@ export default function App() {
             <Text style={styles.summaryLine}>
               {selectedActivity === "meal" ? "Meal" : "Chai / coffee"} · {duration} minutes
             </Text>
+            <Text style={styles.summaryLine}>When: {timeWindow === "soon" ? "Soon" : "Later today"}</Text>
             <Text style={styles.summaryLine}>
               {conversationMode === "quiet"
                 ? "Quiet · conversation not expected"
@@ -565,7 +566,7 @@ const styles = StyleSheet.create({
   myLocationButton: {
     position: "absolute",
     right: 18,
-    bottom: 345,
+    bottom: 450,
     width: 44,
     height: 44,
     borderRadius: 22,
