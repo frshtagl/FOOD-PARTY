@@ -44,6 +44,7 @@ The first MVP is limited to adult users and public meeting locations. Private-ho
 - [Development roadmap](docs/ROADMAP.md)
 - [Technical architecture proposal](docs/TECHNICAL_ARCHITECTURE.md)
 - [Product decisions](docs/DECISIONS.md)
+- [Competitive landscape](docs/COMPETITIVE_LANDSCAPE.md)
 - [Contribution guide](CONTRIBUTING.md)
 
 ## Development approach
