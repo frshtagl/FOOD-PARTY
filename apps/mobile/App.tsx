@@ -23,7 +23,6 @@ import { colors } from "./src/theme";
 type Activity = "meal" | "chai";
 type ConversationMode = "quiet" | "light" | "open";
 type Flow = "map" | "matching" | "proposal" | "confirmed" | "feedback";
-type Tab = "map" | "requests" | "profile";
 
 const INITIAL_CITY = CITIES.find((city) => city.id === "lahore") ?? CITIES[0];
 
@@ -79,10 +78,11 @@ export default function App() {
   const [selectedActivity, setSelectedActivity] = useState<Activity>("meal");
   const [conversationMode, setConversationMode] = useState<ConversationMode>("quiet");
   const [duration, setDuration] = useState<30 | 45 | 60>(45);
+  const [timeWindow, setTimeWindow] = useState<"soon" | "later">("soon");
+  const [costMode, setCostMode] = useState<"separate" | "agree">("separate");
   const [selectedVenueId, setSelectedVenueId] = useState<string | null>("lahore-meal");
   const [cityPickerOpen, setCityPickerOpen] = useState(false);
   const [flow, setFlow] = useState<Flow>("map");
-  const [activeTab, setActiveTab] = useState<Tab>("map");
   const [hasLocationPermission, setHasLocationPermission] = useState(false);
   const [locationMode, setLocationMode] = useState<"demo" | "device">("demo");
 
@@ -175,6 +175,8 @@ export default function App() {
             <Text style={styles.summaryLine}>
               {selectedActivity === "meal" ? "Meal" : "Chai / coffee"} · {duration} minutes
             </Text>
+            <Text style={styles.summaryLine}>When: {timeWindow === "soon" ? "Soon" : "Later today"}</Text>
+            <Text style={styles.summaryLine}>Cost: {costMode === "separate" ? "Each pays their own way" : "Agree before confirming"}</Text>
             <Text style={styles.summaryLine}>
               {conversationMode === "quiet"
                 ? "Quiet company"
@@ -220,7 +222,7 @@ export default function App() {
                   ? "A little conversation · optional"
                   : "Open to talking · only if mutually welcome"}
             </Text>
-            <Text style={styles.summaryLine}>Cost: each person pays their own way</Text>
+            <Text style={styles.summaryLine}>Cost: {costMode === "separate" ? "Each pays their own way" : "Agree before confirming"}</Text>
           </View>
           <Text style={styles.bodyText}>
             In the real app, both people must accept the same public venue,
@@ -248,8 +250,8 @@ export default function App() {
             <Text style={styles.summaryLine}>
               {selectedActivity === "meal" ? "Meal" : "Chai / coffee"} · {duration} minutes
             </Text>
-            <Text style={styles.summaryLine}>Interaction preference: Quietness agreed</Text>
-            <Text style={styles.summaryLine}>Cost expectation: Each pays their own way</Text>
+            <Text style={styles.summaryLine}>Interaction: {conversationMode === "quiet" ? "Quiet" : conversationMode === "light" ? "A little conversation" : "Open to talking"}</Text>
+            <Text style={styles.summaryLine}>Cost: {costMode === "separate" ? "Each pays their own way" : "Agree before confirming"}</Text>
           </View>
           <PrimaryButton label="End sample meeting" onPress={() => setFlow("feedback")} />
           <PrimaryButton label="Cancel demo" onPress={resetFlow} secondary />
@@ -410,6 +412,16 @@ export default function App() {
               />
             ))}
           </View>
+          <View style={styles.durationRow}>
+            <Text style={styles.durationLabel}>When</Text>
+            <ChoiceChip label="Soon" selected={timeWindow === "soon"} onPress={() => setTimeWindow("soon")} />
+            <ChoiceChip label="Later today" selected={timeWindow === "later"} onPress={() => setTimeWindow("later")} />
+          </View>
+          <View style={styles.durationRow}>
+            <Text style={styles.durationLabel}>Cost</Text>
+            <ChoiceChip label="Separate bills" selected={costMode === "separate"} onPress={() => setCostMode("separate")} />
+            <ChoiceChip label="Agree first" selected={costMode === "agree"} onPress={() => setCostMode("agree")} />
+          </View>
 
           <PrimaryButton label="Find one person" onPress={startMatching} />
           <Text style={styles.safetyCaption}>
@@ -418,15 +430,9 @@ export default function App() {
         </View>
 
         <View style={styles.tabBar}>
-          <TabButton label="Map" symbol="⌖" active={activeTab === "map"} onPress={() => setActiveTab("map")} />
-          <TabButton label="Requests" symbol="↗" active={activeTab === "requests"} onPress={() => {
-            setActiveTab("requests");
-            Alert.alert("Coming next", "The real request inbox will be built in a later milestone.");
-          }} />
-          <TabButton label="Profile" symbol="◯" active={activeTab === "profile"} onPress={() => {
-            setActiveTab("profile");
-            Alert.alert("Coming next", "Profiles, privacy controls and account settings are planned for a later milestone.");
-          }} />
+          <TabButton label="Map" symbol="⌖" active disabled onPress={() => {}} />
+          <TabButton label="Requests" symbol="↗" active={false} onPress={() => Alert.alert("Coming next", "The real request inbox will be built in a later milestone.")} />
+          <TabButton label="Profile" symbol="◯" active={false} onPress={() => Alert.alert("Coming next", "Profiles, privacy controls and account settings are planned for a later milestone.")} />
         </View>
       </View>
 
@@ -481,16 +487,19 @@ function TabButton({
   symbol,
   active,
   onPress,
+  disabled = false,
 }: {
   label: string;
   symbol: string;
   active: boolean;
   onPress: () => void;
+  disabled?: boolean;
 }) {
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityState={{ selected: active }}
+      accessibilityState={{ selected: active, disabled }}
+      disabled={disabled}
       onPress={onPress}
       style={styles.tabButton}
     >
