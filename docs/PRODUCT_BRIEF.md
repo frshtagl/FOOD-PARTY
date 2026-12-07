@@ -119,7 +119,20 @@ Evaluate product usefulness and safety together:
 
 A high match rate is not success if people feel unsafe, pressured, or misled.
 
-## 10. Research questions
+## 10. Competitive positioning hypothesis
+
+A first-pass competitor scan found products addressing adjacent parts of this need in Pakistan and internationally. FOOD-PARTY should not claim that social dining, map-based meetups, one-to-one meal matching, or quiet companionship are individually new.
+
+The proposed positioning to validate is:
+- Map-first discovery of public companionship opportunities.
+- One-to-one, peer-to-peer matching rather than group event hosting or a paid companion booking marketplace.
+- Quiet as a first-class, mutually agreed interaction preference, with no obligation to converse.
+- Meals and chai/coffee as the initial use case; other quiet public activities can follow after validation.
+- No requirement to buy a restaurant deal, use a discount, exchange phone numbers, or continue a relationship.
+
+This is a positioning hypothesis, not proof of market uniqueness. See [Competitive Landscape](COMPETITIVE_LANDSCAPE.md). Validate it through user interviews, competitor product testing where available, and the Pakistan pilot.
+
+## 11. Research questions
 
 - Which first activity is most useful in the Pakistan pilot: meal, coffee, study, or walk?
 - Which venues are perceived as appropriate and accessible?

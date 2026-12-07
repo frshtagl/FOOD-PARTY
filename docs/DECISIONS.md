@@ -40,6 +40,15 @@ This file records decisions that should remain understandable across development
 - **Reason:** The first release needs a manageable and reviewable safety model.
 - **Consequence:** Private addresses and isolated meeting locations must be rejected by product and server-side rules. Reconsideration requires a separate risk and legal review.
 
+### D-007 — Competitive positioning hypothesis
+- **Status:** Proposed; validate before treating as a permanent product constraint.
+- **Decision hypothesis:** Position FOOD-PARTY around map-first, one-to-one peer companionship where quiet is a first-class preference, rather than restaurant-deal matching, group activity hosting, or paid companion booking.
+- **Reason:** A first-pass scan found close Pakistan products in social dining and map-based activities, as well as international products offering one-to-one dining and quiet companionship.
+- **Proposed launch wedge:** Start with meals and chai/coffee; keep the model extensible to quiet study, walks, and other public activities after the initial use case is validated.
+- **Consequence:** Product messaging must not claim that the broad idea is unprecedented. Differentiation must be demonstrated through the actual interaction model, privacy design, and user experience.
+- **Evidence:** See [Competitive Landscape](COMPETITIVE_LANDSCAPE.md).
+- **Review trigger:** Revisit after direct user interviews and hands-on competitor testing.
+
 ## Provisional technical proposals
 
 ### T-001 — Mobile framework
